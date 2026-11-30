@@ -207,9 +207,7 @@ for (const viewport of [
           '.tax-analysis-guidance a[href="/nom-locataire"]'
         )
         await expect.element(nameLink).toBeVisible()
-        await userEvent.click(
-          main.querySelector<HTMLElement>('.tax-analysis-guidance button.fr-link')!
-        )
+        await userEvent.click(main.querySelector<HTMLElement>('.tax-analysis-guidance button')!)
         const dialog = page.getByRole('dialog')
         await expect.element(dialog).toBeVisible()
         expect(dialog.element().matches('dialog:modal')).toBe(true)
