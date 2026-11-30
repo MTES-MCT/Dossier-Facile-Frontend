@@ -62,7 +62,7 @@
       "
     >
       <a
-        href="https://www.impots.gouv.fr/particulier/questions/jai-perdu-mon-avis-dimpot-sur-le-revenu-puis-je-en-obtenir-une-copie"
+        href="https://aide.dossierfacile.logement.gouv.fr/fr/article/avis-dimposition-francais-13htlj7/#1-ii-comment-telecharger-le-document-avis-dimpot-sur-les-revenus"
         target="_blank"
         rel="noopener noreferrer"
         :title="`${t('download-help')} - ${t('new-window')}`"

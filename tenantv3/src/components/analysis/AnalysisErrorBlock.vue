@@ -310,6 +310,7 @@ defineExpose({
 }
 
 .separator-text {
+  margin: 0;
   font-weight: 700;
   font-size: 0.875rem;
   color: var(--text-title-grey);

@@ -1,6 +1,8 @@
 <template>
   <template v-if="inline">
-    <button v-if="hasDocument" type="button" class="fr-link" @click="onEdit">{{ label }}</button>
+    <button v-if="hasDocument" type="button" class="inline-link" @click="onEdit">
+      <span class="btn-link">{{ label }}</span>
+    </button>
     <RouterLink v-else :to>{{ label }}</RouterLink>
   </template>
   <BackLinkRow v-else :to :is-button="hasDocument" :label="label" @edit="onEdit" />
@@ -46,3 +48,10 @@ const confirm = async () => {
   router.push(props.to)
 }
 </script>
+
+<style scoped>
+.inline-link {
+  padding: 0;
+  text-align: left;
+}
+</style>
