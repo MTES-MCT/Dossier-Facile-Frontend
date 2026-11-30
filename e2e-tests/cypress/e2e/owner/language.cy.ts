@@ -1,6 +1,6 @@
 // The suite runs with a French browser: an English page can only come from the language the app passes.
 function visitHomeWithLanguage(lang: "fr" | "en") {
-  cy.visit(Cypress.env("ownerUrl") + "/home", {
+  cy.visit(Cypress.expose("ownerUrl") + "/home", {
     onBeforeLoad: (win) => {
       win.document.cookie = `lang=${lang}; path=/`;
     },
