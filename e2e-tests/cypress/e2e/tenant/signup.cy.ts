@@ -26,7 +26,7 @@ function login(password = PASSWORD) {
   cy.visit(Cypress.expose("tenantUrl") + "/login");
   cy.get('input[name="username"]').type(TESTEMAIL);
   cy.get('input[name="password"]').type(password);
-  cy.get("input[type=submit]").click();
+  cy.get("[type=submit]").click();
 }
 
 describe("Test signup process", () => {
@@ -76,7 +76,7 @@ describe("Test signup process", () => {
     // Request the reset email
     cy.get("#username").type(TESTEMAIL);
     timestamp = Date.now();
-    cy.get("input[type=submit]").click();
+    cy.get("[type=submit]").click();
 
     // Query the inbox until the reset email arrives, then open its link
     getEmail(RESET_SUBJECT, TAG, timestamp).then((response) => {
