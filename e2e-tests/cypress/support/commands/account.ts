@@ -27,7 +27,7 @@ Cypress.Commands.add("signupTenant", (email: string, password: string) => {
     }
   });
   cy.get("#acceptCgu").check({ force: true });
-  cy.get("input[type=submit]").click();
+  cy.get("[type=submit]").click();
   cy.location("pathname").should("not.include", "/registration");
 });
 
@@ -46,7 +46,7 @@ Cypress.Commands.add("tenantLogin", (email: string, password: string) => {
   //cy.pause()
   cy.get('input[name="username"]').type(email);
   cy.get('input[name="password"]').type(password);
-  cy.get("input[type=submit]").click();
+  cy.get("[type=submit]").click();
 });
 
 // Fills the Keycloak "update password" screen, which is displayed after the

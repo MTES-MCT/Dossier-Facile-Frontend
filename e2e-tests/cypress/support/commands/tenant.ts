@@ -44,10 +44,16 @@ Cypress.Commands.add("uploadDocument", (numberOfFiles: number = 1) => {
   cy.intercept("POST", /.*\/api\/register\/(guarantor[^\/]*\/)?document.*/).as(
     alias,
   );
-  const files = [...Array(numberOfFiles).keys()].map(
-    (_) => "assets/test-document.png",
-  );
-  cy.get(".input-file").selectFile(files);
+  // Not a readable image, on purpose: Document IA refuses it at once, so the scenarios neither
+  // wait for a document analysis nor get blocked by its result.
+  cy.fixture("unreadable-document.png", null).then((contents) => {
+    const files = [...Array(numberOfFiles).keys()].map((_) => ({
+      contents,
+      fileName: "test-document.png",
+      mimeType: "image/png",
+    }));
+    cy.get(".input-file").selectFile(files);
+  });
   cy.wait(`@${alias}`).its("response.statusCode").should("eq", 200);
   cy.waitUntilStepIsReady();
 });
