@@ -21,7 +21,7 @@
         </PartnersList>
         <div class="text-center fr-mt-5w fr-mb-5w">
           <p>
-            <a :href="REGISTER_URL" class="fr-btn fr-mt-2w">
+            <a :href="registerUrl" class="fr-btn fr-mt-2w">
               <span class="text-center full-width">
                 {{ t('button') }}
               </span>
@@ -33,7 +33,7 @@
         <PartnersList :partners="INSTITUTIONAL_PARTNERS" :title="t('s6.title')" />
         <div class="text-center fr-mt-5w fr-mb-5w">
           <p>
-            <a :href="REGISTER_URL" class="fr-btn fr-mt-2w">
+            <a :href="registerUrl" class="fr-btn fr-mt-2w">
               <span class="text-center full-width">
                 {{ t('button') }}
               </span>
@@ -46,30 +46,23 @@
 </template>
 
 <script setup lang="ts">
-import { useSeoMeta } from '@unhead/vue'
 import image from '../assets/cover-features.webp'
 import { useI18n } from 'vue-i18n'
 import PartnersList from '@/components/PartnersList.vue'
 import { INSTITUTIONAL_PARTNERS, PARTNERS } from '../models/PartnerModel'
+import { useCanonicalUrl, useMeta } from 'df-shared-next/src/composables/useSeo'
+import { useRegisterUrl } from '@/composables/useRegisterUrl'
 
 const { t } = useI18n()
-const REGISTER_URL = import.meta.env.VITE_REGISTER_URL
+const registerUrl = useRegisterUrl()
 
-const title = 'Partenaires'
 const description = 'Liste de tous les organismes avec lesquels DossierFacile est en partenariat.'
 
-const siteTitle = import.meta.env.VITE_SITE_TITLE
-const seoTitle = `${title} - ${siteTitle}`
-
-useSeoMeta({
-  title: title,
-  description: description,
-  ogTitle: seoTitle,
-  ogImage: image,
-  ogDescription: description,
-  twitterTitle: seoTitle,
-  twitterImage: image,
-  twitterDescription: description
+useMeta({
+  title: () => t('page-titles.partenaires'),
+  description: () => description,
+  canonicalUrl: useCanonicalUrl(),
+  image: () => image
 })
 </script>
 

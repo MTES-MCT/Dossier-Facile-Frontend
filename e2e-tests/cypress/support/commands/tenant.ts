@@ -5,7 +5,7 @@ import type { TestAccount } from "../testAccounts";
 Cypress.Commands.add(
   "tenantLoginWithFC",
   (username: string, password: string) => {
-    cy.visit(Cypress.env("tenantUrl"));
+    cy.visit(Cypress.expose("tenantUrl"));
     cy.contains("Espace locataire").click();
     cy.loginWithFC(username, password);
   },
@@ -44,10 +44,16 @@ Cypress.Commands.add("uploadDocument", (numberOfFiles: number = 1) => {
   cy.intercept("POST", /.*\/api\/register\/(guarantor[^\/]*\/)?document.*/).as(
     alias,
   );
-  const files = [...Array(numberOfFiles).keys()].map(
-    (_) => "assets/test-document.png",
-  );
-  cy.get(".input-file").selectFile(files);
+  // Not a readable image, on purpose: Document IA refuses it at once, so the scenarios neither
+  // wait for a document analysis nor get blocked by its result.
+  cy.fixture("unreadable-document.png", null).then((contents) => {
+    const files = [...Array(numberOfFiles).keys()].map((_) => ({
+      contents,
+      fileName: "test-document.png",
+      mimeType: "image/png",
+    }));
+    cy.get(".input-file").selectFile(files);
+  });
   cy.wait(`@${alias}`).its("response.statusCode").should("eq", 200);
   cy.waitUntilStepIsReady();
 });
@@ -64,12 +70,7 @@ Cypress.Commands.add("waitUntilStepIsReady", () => {
 });
 
 Cypress.Commands.add("waitUntilModalIsGone", () => {
-  cy.waitUntil(
-    () =>
-      Cypress.$(".modal").length === 0 ||
-      Cypress.$(".modal").is(":visible") === false,
-    { interval: 100, timeout: 10000 },
-  );
+  cy.get("dialog[open]", { timeout: 10000 }).should("not.exist");
 });
 
 Cypress.Commands.add("waitUntilLoaderIsGone", () => {
@@ -198,14 +199,12 @@ Cypress.Commands.add("continuePastAnalysis", () => {
   cy.clickOnNext();
 });
 
-// Documents whose category declares an error strategy (Visale) render AnalysisErrorBlock, which
+// Documents whose category declares an error strategy (Visale, French tax notices) render AnalysisErrorBlock, which
 // embeds the explanation textarea, instead of the AnalysisBanners list and its "explain" link.
 Cypress.Commands.add(
   "assertAnalysisErrorAndExplain",
   (urlFragment: string) => {
-    cy.get(".analysis-banners, .analysis-error-block", {
-      timeout: 20000,
-    }).should("exist");
+    cy.get(".analysis-banners, .analysis-error-block").should("exist");
 
     cy.get("body").then(($body) => {
       if ($body.find(".analysis-error-block").length) {

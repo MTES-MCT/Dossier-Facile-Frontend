@@ -63,12 +63,14 @@
 </template>
 
 <script setup lang="ts">
-import { useHead } from '@unhead/vue'
+import { useMeta } from 'df-shared-next/src/composables/useSeo'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-
-useHead({
-  title: 'Page introuvable'
+// An error page must not be indexed, nor declare itself as a canonical page.
+useMeta({
+  title: () => t('page-titles.404'),
+  canonicalUrl: () => null,
+  noIndex: () => true
 })
 </script>
