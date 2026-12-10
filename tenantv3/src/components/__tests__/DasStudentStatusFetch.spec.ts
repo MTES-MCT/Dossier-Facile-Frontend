@@ -156,6 +156,28 @@ describe('DasStudentStatusFetch', () => {
     expect(success.text()).toContain('LYCEE LALANDE')
   })
 
+  it.each([
+    [{ startDate: '2026-09-01', endDate: '2027-08-31' }, 'success.period'],
+    [{ startDate: '2026-09-01' }, 'success.period-from'],
+    [{ endDate: '2027-08-31' }, 'success.period-until'],
+    [{}, 'success.dates-unknown']
+  ])('words the period of %o as %s', async (dates, expected) => {
+    routeState.query = { dasStudentStatus: '1' }
+    fetchMock.mockResolvedValue({
+      data: {
+        ...FETCH_RESULT,
+        admissions: [{ establishmentName: 'EGC AIN', status: 'ENROLLED', ...dates }]
+      }
+    })
+
+    const wrapper = mountComponent()
+    await flushPromises()
+
+    // Name, establishment, school year, status
+    const values = wrapper.findAll('[data-testid="das-student-status-success"] li strong')
+    expect(values[2].text()).toBe(expected)
+  })
+
   it('leaves the success panel when the statement disappears from the document', async () => {
     routeState.query = { dasStudentStatus: '1' }
     fetchMock.mockResolvedValue({ data: FETCH_RESULT })

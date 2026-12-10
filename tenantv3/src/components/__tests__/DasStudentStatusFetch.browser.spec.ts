@@ -119,6 +119,35 @@ const cases: Case[] = [
     background: '--success-975-75'
   },
   {
+    id: 'success-partial-dates',
+    answer: () =>
+      Promise.resolve({
+        data: {
+          tenant: {},
+          holderName: 'Camille DUPONT-MARTIN',
+          admissions: [
+            {
+              establishmentName: 'Université de Bordeaux',
+              startDate: '2026-09-01',
+              status: 'ENROLLED'
+            },
+            {
+              establishmentName: 'Institut national des sciences appliquées de Lyon',
+              endDate: '2027-08-31',
+              status: 'ADMITTED'
+            }
+          ]
+        }
+      }),
+    testId: 'das-student-status-success',
+    title: 'Relevé de statut étudiant généré',
+    texts: [
+      'Université de Bordeaux, à partir du 01/09/2026 (inscrit)',
+      'Institut national des sciences appliquées de Lyon, jusqu’au 31/08/2027 (admis, inscription non finalisée)'
+    ],
+    background: '--success-975-75'
+  },
+  {
     id: 'not-found',
     answer: () => Promise.reject(axiosError(404)),
     testId: 'das-student-status-error',

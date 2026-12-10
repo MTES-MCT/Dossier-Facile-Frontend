@@ -192,18 +192,19 @@ async function fetchDasStudentStatus() {
   }
 }
 
-function formatDate(isoDate?: string) {
-  if (!isoDate) return t('success.date-unknown')
+function formatDate(isoDate: string) {
   const [year, month, day] = isoDate.split('-')
   return `${day}/${month}/${year}`
 }
 
-function period(admission: DasStudentAdmission) {
-  if (!admission.startDate && !admission.endDate) return t('success.dates-unknown')
-  return t('success.period', {
-    start: formatDate(admission.startDate),
-    end: formatDate(admission.endDate)
-  })
+// The MESR may send both dates, one of them or none
+function period({ startDate, endDate }: DasStudentAdmission) {
+  if (startDate && endDate) {
+    return t('success.period', { start: formatDate(startDate), end: formatDate(endDate) })
+  }
+  if (startDate) return t('success.period-from', { start: formatDate(startDate) })
+  if (endDate) return t('success.period-until', { end: formatDate(endDate) })
+  return t('success.dates-unknown')
 }
 
 function establishmentName(admission: DasStudentAdmission) {
@@ -282,7 +283,8 @@ onMounted(() => {
       "enrolments": "Your enrolments:",
       "enrolment-detail": ", {period} ({status})",
       "period": "from {start} to {end}",
-      "date-unknown": "date not provided",
+      "period-from": "from {start}",
+      "period-until": "until {end}",
       "dates-unknown": "dates not provided",
       "establishment-unknown": "establishment not provided",
       "statuses": {
@@ -341,7 +343,8 @@ onMounted(() => {
       "enrolments": "Vos inscriptions :",
       "enrolment-detail": ", {period} ({status})",
       "period": "du {start} au {end}",
-      "date-unknown": "date non transmise",
+      "period-from": "à partir du {start}",
+      "period-until": "jusqu’au {end}",
       "dates-unknown": "dates non transmises",
       "establishment-unknown": "établissement non transmis",
       "statuses": {
