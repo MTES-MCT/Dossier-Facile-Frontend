@@ -10,6 +10,7 @@
         :source="pdfPreviewContent"
         :width="96"
       ></vue-pdf-embed>
+      <p v-else-if="isPreviewUnavailable" class="fr-text--xs fr-mb-0">{{ t('showdoc.error') }}</p>
       <div v-else class="preview-loading">
         <VIcon
           name="ri:loader-4-line"
@@ -39,6 +40,7 @@ const { t } = useI18n()
 const props = defineProps<{ file: DfFile }>()
 
 const isPreviewPdfLoaded = ref(false)
+const isPreviewUnavailable = ref(false)
 const pdfPreviewContent = ref('empty')
 
 function isImage() {
@@ -65,17 +67,21 @@ function getPreviewImage() {
 }
 
 async function getData() {
-  if (props.file?.path) {
+  if (!props.file?.path) return
+  try {
     const response = await axios.get<Blob>(props.file.path, { responseType: 'blob' })
     const blob = new Blob([response.data], { type: 'application/pdf' })
     pdfPreviewContent.value = window.URL.createObjectURL(blob)
     isPreviewPdfLoaded.value = true
+  } catch {
+    // The spinner would otherwise turn forever
+    isPreviewUnavailable.value = true
   }
 }
 // Loaded once mounted rather than with a top-level await: an async setup renders nothing without a <Suspense>
 onMounted(() => {
   if (!isImage()) {
-    getData()
+    void getData()
   }
 })
 </script>

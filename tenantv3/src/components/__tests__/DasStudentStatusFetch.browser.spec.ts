@@ -296,7 +296,7 @@ for (const viewport of [
           expect(getComputedStyle(callout).backgroundColor).toBe(tokenColor(background))
         }
         if (id === 'loading') {
-          expect(normalize(main.querySelector('[role="status"]')?.textContent)).toBe(
+          expect(normalize(main.querySelector('output')?.textContent)).toBe(
             'Récupération de votre statut étudiant…'
           )
         }

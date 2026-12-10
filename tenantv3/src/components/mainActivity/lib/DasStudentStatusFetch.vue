@@ -78,7 +78,7 @@
         >
           {{ state === 'loading' ? t('loading') : t('button') }}
         </button>
-        <p v-if="state === 'loading'" class="fr-sr-only" role="status">{{ t('loading') }}</p>
+        <output v-if="state === 'loading'" class="fr-sr-only">{{ t('loading') }}</output>
       </div>
       <div class="das-student-status-separator fr-mt-3w" aria-hidden="true">
         <div class="das-student-status-separator__line"></div>
@@ -220,7 +220,7 @@ onMounted(() => {
   const query = { ...route.query }
   delete query[QUERY_FLAG]
   router.replace({ path: route.path, query })
-  if (store.user.dasStudentStatusEligible === true) fetchDasStudentStatus()
+  if (store.user.dasStudentStatusEligible === true) void fetchDasStudentStatus()
 })
 </script>
 
