@@ -215,8 +215,10 @@ function focusBanners() {
 }
 
 function hasPendingAnalysis(doc?: DfDocument | null): boolean {
-  const isToProcess = !doc?.documentStatus || doc?.documentStatus === 'TO_PROCESS'
-  const isFinished = !!doc?.documentAnalysisReport?.analysisStatus
+  // A document without file, such as one holding only the MESR statement, has nothing to analyse
+  if (!doc?.files?.length) return false
+  const isToProcess = !doc.documentStatus || doc.documentStatus === 'TO_PROCESS'
+  const isFinished = !!doc.documentAnalysisReport?.analysisStatus
   return isToProcess && !isFinished
 }
 

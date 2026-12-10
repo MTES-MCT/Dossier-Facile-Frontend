@@ -41,11 +41,12 @@
     </div>
   </div>
   <ul
-    v-if="currentFiles.length > 0"
+    v-if="currentFiles.length > 0 || $slots['extra-items']"
     role="list"
     class="fr-col-12 fr-mb-3w"
     data-cy="uploaded-files"
   >
+    <slot name="extra-items" />
     <li v-for="file in currentFiles" :key="file.id || file.name">
       <ListItem
         :file="file"
