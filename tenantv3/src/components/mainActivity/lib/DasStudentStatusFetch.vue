@@ -29,8 +29,8 @@
             {{ t('success.enrolments') }}
             <ul>
               <li v-for="(admission, index) in result.admissions" :key="index">
-                <strong>{{ establishmentName(admission) }}</strong>
-                {{ t('success.enrolment-detail', { period: period(admission), status: statusLabel(admission) }) }}
+                <strong>{{ establishmentName(admission) }}</strong
+                >{{ t('success.enrolment-detail', { period: period(admission), status: statusLabel(admission) }) }}
               </li>
             </ul>
           </li>
@@ -199,6 +199,7 @@ function formatDate(isoDate?: string) {
 }
 
 function period(admission: DasStudentAdmission) {
+  if (!admission.startDate && !admission.endDate) return t('success.dates-unknown')
   return t('success.period', {
     start: formatDate(admission.startDate),
     end: formatDate(admission.endDate)
@@ -282,6 +283,7 @@ onMounted(() => {
       "enrolment-detail": ", {period} ({status})",
       "period": "from {start} to {end}",
       "date-unknown": "date not provided",
+      "dates-unknown": "dates not provided",
       "establishment-unknown": "establishment not provided",
       "statuses": {
         "ENROLLED": "enrolled",
@@ -340,6 +342,7 @@ onMounted(() => {
       "enrolment-detail": ", {period} ({status})",
       "period": "du {start} au {end}",
       "date-unknown": "date non transmise",
+      "dates-unknown": "dates non transmises",
       "establishment-unknown": "établissement non transmis",
       "statuses": {
         "ENROLLED": "inscrit",

@@ -54,7 +54,7 @@ Le package `df-shared-next` est une bibliothèque consommée par les application
 | Commande                | Tests lancés                                               | Prérequis                             |
 | ----------------------- | ---------------------------------------------------------- | ------------------------------------- |
 | `pnpm test:unit`        | Tests unitaires de tous les packages                       | Aucun                                 |
-| `pnpm test:component`   | Tests de composants (bloc d'erreur de l'avis d'imposition) | Chromium (voir ci-dessous)            |
+| `pnpm test:component`   | Tests de composants | Chromium (voir ci-dessous)            |
 | `pnpm test:e2e`         | Parcours complets dans les applications                    | Applications et API locales démarrées |
 | `pnpm test:integration` | Analyse réelle des documents par Document IA               | Idem, et Document IA joignable        |
 
