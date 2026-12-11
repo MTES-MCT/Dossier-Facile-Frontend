@@ -1,4 +1,11 @@
 <template>
+  <!-- Pre-validation is disabled: analysis errors are already rendered below -->
+  <AllDeclinedMessages
+    class="fr-mb-3w"
+    :document-denied-reasons="document?.documentDeniedReasons"
+    :document-status="document?.documentStatus"
+    :show-pre-validation="false"
+  />
   <template v-if="strategy">
     <AnalysisErrorBlock
       v-if="analysisErrorCount > 0"
@@ -38,7 +45,7 @@
     </AnalysisBanners>
   </template>
   <div
-    v-if="isSuccess"
+    v-if="isSuccess && !isDeclined"
     class="analysis-success-card fr-mb-3w"
     role="status"
     aria-live="polite"
@@ -117,6 +124,7 @@ import { useI18n } from 'vue-i18n'
 import AnalysisBanners from '../analysis/AnalysisBanners.vue'
 import AnalysisErrorBlock from '../analysis/AnalysisErrorBlock.vue'
 import type { BaseAnalysisErrorStrategy } from '../analysis/strategies/BaseAnalysisErrorStrategy'
+import AllDeclinedMessages from '../documents/share/AllDeclinedMessages.vue'
 import { useDocumentFormKey } from '../documents/documentFormState'
 import { toast } from '../toast/toastUtils'
 import { useAnalysisStateMachine } from './useAnalysisStateMachine'
@@ -179,6 +187,11 @@ let pendingSave: Promise<boolean> | null = null
 const staleReportCreatedAt = ref<string | undefined>(undefined)
 
 const analysisErrorCount = computed(() => analysisFailedRules.value?.length ?? 0)
+
+// Doc-IA may have passed a document that an operator then declined: hide "Analysis completed"
+// so it does not contradict the operator's message. Any upload or deletion resets the status
+// to TO_PROCESS, so the card shows again for the next analysis.
+const isDeclined = computed(() => document.value?.documentStatus === 'DECLINED')
 
 const isBusy = computed(() => props.isUploading || isAnalyzing.value)
 const nextDisabled = computed(() => isBusy.value)
