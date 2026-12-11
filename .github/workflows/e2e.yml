@@ -64,21 +64,37 @@ jobs:
         with:
           name: cypress-screenshots
           path: e2e-tests/cypress/screenshots
-          retention-days: 1
+          retention-days: 3
       - name: Upload Cypress videos on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: cypress-videos
           path: e2e-tests/cypress/videos/**/*.mp4
-          retention-days: 1
+          retention-days: 3
 
-      - name: Tchap alert (failure)
+      # One HTML page with every failure screenshot, uploaded unzipped so GitHub opens it in the browser
+      - name: Build failure report
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node e2e-tests/scripts/failure-report.mjs e2e-tests/cypress "$RUNNER_TEMP/e2e-failures.html"
+      - name: Upload failure report
+        id: failure-report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/e2e-failures.html
+          archive: false
+          retention-days: 3
+
+      - name: Tchap alert and job summary (failure)
         if: failure()
         shell: bash
         env:
           TCHAP_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPORT_URL: ${{ steps.failure-report.outputs.artifact-url }}
         run: |
           # Cypress writes one screenshot per failed test
           screenshots_dir="e2e-tests/cypress/screenshots"
@@ -100,8 +116,13 @@ jobs:
             list=$(printf -- "- %s\n" "${failed_tests[@]}")
             label="$count test(s)"
           fi
+          links="[Failed workflow]($RUN_URL)"
+          if [ -n "$REPORT_URL" ]; then
+            links="$links · [Screenshots]($REPORT_URL)"
+          fi
           text="[dossierfacile-preprod] $label failed:
           $list
-          [Failed workflow]($RUN_URL)"
+          $links"
+          printf '%s\n' "$text" >> "$GITHUB_STEP_SUMMARY"
           jq -n --arg t "$text" '{attachments:[{text:$t,color:"#FF8000",fallback:"e2e failed"}]}' | \
             curl -sS -X POST -H "Content-Type: application/json" --data @- "$TCHAP_WEBHOOK_URL"
