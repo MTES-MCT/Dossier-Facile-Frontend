@@ -786,6 +786,49 @@ describe('analysisWrapper', () => {
     expect(wrapper.find('.analysis-success-card').exists()).toBe(true)
   })
 
+  it('shows the operator denied reasons and hides the success card on a declined document', async () => {
+    mockStoreDocument.value = {
+      ...mockStoreDocument.value,
+      documentStatus: 'DECLINED',
+      documentDeniedReasons: {
+        selectedOptions: [{ id: 54, label: 'Le contrat de travail est incomplet.' }],
+        comment: undefined
+      },
+      documentAnalysisReport: {
+        id: 727,
+        analysisStatus: 'CHECKED',
+        failedRules: [],
+        passedRules: [{ rule: 'R_DOCUMENT_IA_ANALYSED', message: 'ok', level: 'INFO' }],
+        inconclusiveRules: []
+      }
+    } as unknown as DfDocument
+
+    const wrapper = mountComponent()
+    await flushPromises()
+
+    const declined = wrapper.find('.declined')
+    expect(declined.exists()).toBe(true)
+    expect(declined.classes()).toContain('fr-mb-3w')
+    expect(declined.text()).toContain('declined-messages.header')
+    expect(declined.text()).toContain('Le contrat de travail est incomplet.')
+    expect(wrapper.find('.analysis-success-card').exists()).toBe(false)
+  })
+
+  it('does not show denied reasons once the document is validated', async () => {
+    mockStoreDocument.value = {
+      ...mockStoreDocument.value,
+      documentStatus: 'VALIDATED',
+      documentDeniedReasons: {
+        selectedOptions: [{ id: 54, label: 'Le contrat de travail est incomplet.' }]
+      }
+    } as unknown as DfDocument
+
+    const wrapper = mountComponent()
+    await flushPromises()
+
+    expect(wrapper.find('.declined').exists()).toBe(false)
+  })
+
   it('resets analysisInProgress to false when upload fails or completes without a pending analysis document', async () => {
     mockStoreDocument.value = {
       id: 42,
