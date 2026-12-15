@@ -587,7 +587,7 @@ async function copyLink() {
 {
   "en": {
     "or": "OR",
-    "tab-list-name": "Tab list",
+    "tab-list-name": "Share type",
     "tab-generate-link": "Generate a link",
     "tab-share-by-email": "Share by email",
     "title": "Sharing your file",
@@ -624,7 +624,7 @@ async function copyLink() {
   },
   "fr": {
     "or": "OU",
-    "tab-list-name": "Liste d'onglets",
+    "tab-list-name": "Type de partage",
     "tab-generate-link": "Générer un lien",
     "tab-share-by-email": "Partager par email",
     "title": "Partage de votre dossier",
