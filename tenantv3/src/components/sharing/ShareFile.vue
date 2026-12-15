@@ -190,7 +190,7 @@
 import { AnalyticsService } from '@/services/AnalyticsService'
 import { ShareService } from '@/services/ShareService'
 import { useTenantStore } from '@/stores/tenant-store'
-import { onMounted, ref, useTemplateRef, computed } from 'vue'
+import { onMounted, ref, useTemplateRef, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toast } from '@/components/toast/toastUtils'
 import NakedCard from 'df-shared-next/src/components/NakedCard.vue'
@@ -404,7 +404,9 @@ async function submit(event: Event) {
     try {
       const response = await ShareService.createLink({ title, fullData, daysValid })
       fileLink.value = `${globalThis.location.origin}${response.data}`
-      copyLinkBtn.value?.$el.focus()
+      nextTick(() => {
+        copyLinkBtn.value?.$el.focus()
+      })
       linkForm.reset()
       resetForm()
       resetShareType()
