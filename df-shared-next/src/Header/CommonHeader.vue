@@ -49,13 +49,15 @@ const quickLinks = computed<DsfrHeaderProps['quickLinks']>(() => [
 const lang = defineModel<Locale>('currentLang', { required: true })
 
 const languageSelector = computed<DsfrHeaderProps['languageSelector']>(() => {
+  const titleString = lang.value === 'fr' ? 'Français' : 'English'
   return {
     id: 'language-selector',
     languages: [
       { label: 'Français', codeIso: 'fr' },
       { label: 'English', codeIso: 'en' }
     ],
-    currentLanguage: lang.value
+    currentLanguage: lang.value,
+    title: `${lang.value.toUpperCase()} - ${titleString}, ${t('language')}`
   }
 })
 
@@ -171,7 +173,8 @@ const updateLang = (payload: DsfrLanguageSelectorElement) => {
       "contact": "Contact us",
       "messaging": "Messages",
       "new-messaging": "{n} new message | {n} new messages"
-    }
+    },
+    "language": "Select a language"
   },
   "fr": {
     "home": "Accueil",
@@ -188,7 +191,8 @@ const updateLang = (payload: DsfrLanguageSelectorElement) => {
       "contact": "Nous contacter",
       "messaging": "Messagerie",
       "new-messaging": "{n} nouveau message | {n} nouveaux messages"
-    }
+    },
+    "language": "Sélectionner une langue"
   }
 }
 </i18n>
