@@ -126,7 +126,7 @@ the root `AGENTS.md`.
 | Scenario | Extra requirement |
 | --- | --- |
 | `signup` | A Testmail key (see [Secrets](#secrets)) and a local Keycloak able to send emails |
-| `franceconnect`, `owner` | A FranceConnect test provider and its test accounts; `owner` also needs the ADEME lookup service |
+| `franceconnect`, `owner` | A FranceConnect test provider and its test accounts |
 | `partner` | Preproduction only: skipped unless `dfConnectDemoUrl` is set |
 
 ### Simulated document analysis

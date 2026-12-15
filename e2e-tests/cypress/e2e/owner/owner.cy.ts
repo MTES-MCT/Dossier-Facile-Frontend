@@ -28,9 +28,16 @@ describe("basic owner scenario", () => {
     cy.get('input[name="rent"]').type("600");
     cy.get('input[name="charges"]').type("50").clickOnNext();
 
-    cy.get('input[name="dpe"]').type("2386E2170938A");
-    cy.contains("Rechercher").click();
-    cy.contains("Mon DPE en détail", { timeout: 10_000 }).should("be.visible");
+    // Manual DPE entry: a DPE number lookup would call the ADEME API, which is often down
+    cy.contains("button", "Vous n'avez pas de numéro de DPE").click();
+    cy.get("#noDPE").within(() => {
+      cy.get('input[name="energy"]').type("210");
+      cy.get('input[name="co2"]').type("6");
+      cy.get('input[name="dpeDate"]').type("2024-01-15");
+      cy.intercept("POST", "**/api/property").as("saveDpe");
+      cy.contains("button", "Enregistrer").click();
+    });
+    cy.wait("@saveDpe").its("response.statusCode").should("eq", 200);
 
     cy.clickOnNext();
 

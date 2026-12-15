@@ -34,5 +34,7 @@ export default defineConfig({
   },
   viewportWidth: 1200,
   viewportHeight: 800,
+  // Electron is deprecated since Cypress 16
+  defaultBrowser: "chrome",
   chromeWebSecurity: false,
 });

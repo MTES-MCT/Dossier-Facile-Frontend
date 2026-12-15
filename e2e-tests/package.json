@@ -5,12 +5,12 @@
   "description": "End-to-end tests for DossierFacile",
   "scripts": {
     "tsc": "tsc --noEmit --moduleResolution bundler --skipLibCheck",
-    "test": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress run",
-    "test:integration": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress run --config-file cypress-integration.config.ts",
-    "cy:open": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress open --browser electron --e2e",
-    "cy:open-integration": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress open --browser electron --e2e --config-file cypress-integration.config.ts",
-    "cy:open-preprod": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress open --browser electron --e2e --config-file cypress-preprod.config.ts",
-    "cy:open-agent": "ELECTRON_EXTRA_LAUNCH_ARGS=--lang=fr cypress open --headless --browser electron --e2e"
+    "test": "cypress run",
+    "test:integration": "cypress run --config-file cypress-integration.config.ts",
+    "cy:open": "cypress open --e2e",
+    "cy:open-integration": "cypress open --e2e --config-file cypress-integration.config.ts",
+    "cy:open-preprod": "cypress open --e2e --config-file cypress-preprod.config.ts",
+    "cy:open-agent": "cypress open --headless --e2e"
   },
   "dependencies": {
     "axe-core": "4.10.3",

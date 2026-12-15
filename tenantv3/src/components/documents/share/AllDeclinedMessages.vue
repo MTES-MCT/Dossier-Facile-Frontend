@@ -13,6 +13,7 @@
         documentDeniedReasons.comment) &&
       documentStatus !== 'VALIDATED'
     "
+    v-bind="$attrs"
     class="declined"
   >
     <div>
@@ -33,6 +34,10 @@ import PreValidationMessages from './PreValidationMessages.vue'
 import { computed } from 'vue'
 import { DfDocument } from 'df-shared-next/src/models/DfDocument'
 import { useI18n } from 'vue-i18n'
+
+// The template has two top-level elements, so Vue cannot apply the parent's attributes
+// (e.g. class="fr-mb-3w") by itself: they are bound to the message block below.
+defineOptions({ inheritAttrs: false })
 
 const { t } = useI18n()
 

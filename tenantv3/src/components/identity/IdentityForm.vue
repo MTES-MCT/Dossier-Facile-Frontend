@@ -201,7 +201,8 @@ const onSubmit = () => {
       "title": "Beneficiary's Identity",
       "checkbox-label": "I certify that I have obtained {lastName}'s consent to create and submit this file on their behalf. I attest that the information provided is accurate and that the documents submitted were obtained with their consent.",
       "postal-code-label": "Postal Code, only if he reside in France",
-      "email-label": "Beneficiary's email address"    }
+      "email-label": "Beneficiary's email address"
+    }
   },
   "fr": {
     "common": {

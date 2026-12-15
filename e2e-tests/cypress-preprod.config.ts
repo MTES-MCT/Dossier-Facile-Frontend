@@ -39,5 +39,6 @@ export default defineConfig({
     boUrl: "https://bo-dev.dossierfacile.fr",
     dfConnectDemoUrl: "https://demo-partenaire.dossierfacile.fr",
   },
+  defaultBrowser: "chrome",
   chromeWebSecurity: false,
 });
