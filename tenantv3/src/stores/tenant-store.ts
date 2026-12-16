@@ -35,6 +35,7 @@ import { RegisterService } from '@/services/RegisterService'
 import * as Sentry from '@sentry/vue'
 import type { CoTenant } from 'df-shared-next/src/models/CoTenant'
 const MAIN_URL = import.meta.env.VITE_MAIN_URL
+const TENANT_URL = import.meta.env.VITE_TENANT_URL
 const LOGOUT_REDIRECT_URL = import.meta.env.VITE_LOGOUT_REDIRECT_URL
 
 interface State {
@@ -364,8 +365,11 @@ export const useTenantStore = defineStore('tenant', {
     updateCoTenantAuthorize(authorize: boolean) {
       this.coTenantAuthorize = authorize
     },
-    async logout(uri?: string) {
-      await keycloak.logout({ redirectUri: uri ?? LOGOUT_REDIRECT_URL })
+    async logout(returnPath?: string) {
+      // Keycloak refuses a path alone: it needs the full address
+      await keycloak.logout({
+        redirectUri: returnPath ? TENANT_URL + returnPath : LOGOUT_REDIRECT_URL
+      })
       this.logoutCommit()
       this.initState()
     },
