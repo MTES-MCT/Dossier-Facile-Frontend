@@ -103,6 +103,8 @@ import type { DasStudentAdmission, DasStudentStatusFetchResult } from './dasStud
 // "Statut étudiant à la source": re-login through FranceConnect to get a fresh token (it lives about 60 s),
 // then ask the backend to fetch the MESR student status and store it on the STUDENT document.
 const QUERY_FLAG = 'dasStudentStatus'
+// Keycloak client scope: FranceConnect is asked for the MESR data here only, never on a plain login
+const DAS_STUDENT_SCOPE = 'das-student'
 type State = 'idle' | 'loading' | 'success' | 'error'
 type ErrorKey = 'not-eligible' | 'not-found' | 'franceconnect' | 'timeout' | 'generic'
 
@@ -157,6 +159,7 @@ function startFranceConnect() {
   keycloak.login({
     idpHint: 'oidc',
     prompt: 'login',
+    scope: DAS_STUDENT_SCOPE,
     redirectUri: `${import.meta.env.VITE_FULL_TENANT_URL}${route.path}?${QUERY_FLAG}=1`
   })
 }

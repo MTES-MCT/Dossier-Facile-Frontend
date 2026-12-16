@@ -113,6 +113,7 @@ describe('DasStudentStatusFetch', () => {
     expect(loginMock).toHaveBeenCalledWith({
       idpHint: 'oidc',
       prompt: 'login',
+      scope: 'das-student',
       redirectUri: 'http://localhost:9002/etudes?dasStudentStatus=1'
     })
   })
