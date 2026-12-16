@@ -14,7 +14,11 @@
         :is-overtime="isOvertime"
         :max-file-count="MAX_FILE_COUNT"
         :analysis-time="analysisTime"
-      />
+      >
+        <template v-if="mainActivityDocument?.dasStudentStatus" #extra-items>
+          <DasStudentStatementListItem :document="mainActivityDocument" :doc-category="stateCategory" />
+        </template>
+      </UploadFileWithAnalysis>
     </template>
   </AnalysisWrapper>
   <AnalysisFooter
@@ -40,6 +44,7 @@ import { documentFormKey } from '@/components/documents/documentFormState'
 import { AnalyticsService } from '@/services/AnalyticsService'
 import type { MainActivityCategory } from '@/components/documents/share/DocumentTypeConstants'
 import { useMainActivityState } from './mainActivityState'
+import DasStudentStatementListItem from './DasStudentStatementListItem.vue'
 
 const props = defineProps<{ category: MainActivityCategory }>()
 
@@ -66,7 +71,10 @@ const professionalStrategy = computed(() => {
 
 const analysisFooterNextDisabled = computed(() => {
   const busy = Boolean(analysisWrapper.value?.nextDisabled)
-  const noFiles = (mainActivityDocument.value?.files?.length ?? 0) === 0
+  // The MESR student status statement stands for a file
+  const noFiles =
+    (mainActivityDocument.value?.files?.length ?? 0) === 0 &&
+    !mainActivityDocument.value?.dasStudentStatus
   return busy || noFiles
 })
 

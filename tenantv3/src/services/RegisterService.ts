@@ -2,6 +2,7 @@ import { useTenantStore } from '@/stores/tenant-store'
 import axios from 'axios'
 import { useLoading } from 'vue-loading-overlay'
 import type { User } from 'df-shared-next/src/models/User'
+import type { DasStudentStatusFetchResult } from '@/components/mainActivity/lib/dasStudentStatus'
 import { toast } from '@/components/toast/toastUtils'
 
 const $loading = useLoading({})
@@ -66,6 +67,20 @@ export const RegisterService = {
     return axios.post<User>(
       `${import.meta.env.VITE_API_URL}/api/register/documentProfessional`,
       formData
+    )
+  },
+
+  // The backend fetches the MESR student status with the tenant's FranceConnect token
+  fetchDasStudentStatus() {
+    return axios.post<DasStudentStatusFetchResult>(
+      `${import.meta.env.VITE_API_URL}/api/register/documentProfessional/dasStudentStatus`
+    )
+  },
+
+  // Removes the MESR statement from the STUDENT document
+  deleteDasStudentStatus() {
+    return axios.delete<User>(
+      `${import.meta.env.VITE_API_URL}/api/register/documentProfessional/dasStudentStatus`
     )
   },
 

@@ -263,6 +263,27 @@ describe('analysisWrapper', () => {
     wrapper.unmount()
   })
 
+  // A document holding only the MESR statement: TO_PROCESS, no file, no report. Each reload of the tenant
+  // replaces it in the store, which used to show the analysis block until the status call answered.
+  it('stays idle and never asks the analysis status of a document without file', async () => {
+    mockStoreDocument.value = {
+      id: 42,
+      files: [],
+      documentStatus: 'TO_PROCESS',
+      documentAnalysisReport: undefined
+    } as unknown as DfDocument
+
+    const wrapper = mountComponent()
+    await flushPromises()
+
+    mockStoreDocument.value = { ...mockStoreDocument.value } as DfDocument
+    await flushPromises()
+
+    expect(wrapper.vm.currentState).toBe('IDLE')
+    expect(wrapper.vm.analysisInProgress).toBe(false)
+    expect(AnalysisService.getDocumentAnalysisStatus).not.toHaveBeenCalled()
+  })
+
   it('calls getDocumentAnalysisStatus on mount', async () => {
     mountComponent()
     await flushPromises()

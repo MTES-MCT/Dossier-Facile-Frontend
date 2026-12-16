@@ -1,5 +1,7 @@
 <template>
   <BackLinkRow :label="t('studies')" :to="parent" category="STUDENT" />
+  <DasStudentStatusFetch v-if="suffix === 'tenant'" :das-student-status="document?.dasStudentStatus" />
+  <h2 v-if="hasDasStudentStatus" class="fr-h5">{{ t('complete-optional') }}</h2>
   <p class="fr-mb-0">{{ t('please-provide') }}</p>
   <ul>
     <li>
@@ -23,14 +25,19 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import BackLinkRow from '@/components/mainActivity/lib/ProfessionalBackRow.vue'
 import { useParentRoute } from '@/components/common/lib/useParentRoute'
 import { useMainActivityState } from '@/components/mainActivity/lib/mainActivityState'
 import { useI18n } from 'vue-i18n'
 import UploadFilesMainActivity from './lib/UploadFilesMainActivity.vue'
+import DasStudentStatusFetch from './lib/DasStudentStatusFetch.vue'
 const { t } = useI18n()
-const { suffix } = useMainActivityState()
+const { suffix, document } = useMainActivityState()
 const parent = useParentRoute()
+
+// The MESR statement is enough: any other document becomes optional
+const hasDasStudentStatus = computed(() => suffix === 'tenant' && !!document.value?.dasStudentStatus)
 </script>
 
 <i18n>
@@ -48,6 +55,7 @@ const parent = useParentRoute()
     "parcoursup": "Parcoursup registration certificate",
     "note-tenant": "The document must include your name, the name of the school and the current or forthcoming school year.",
     "note-other": "The document must include their name, the name of the school and the current or forthcoming school year.",
+    "complete-optional": "Add another document (optional)",
   },
   "fr": {
     "studies": "Études",
@@ -62,6 +70,7 @@ const parent = useParentRoute()
     "parcoursup": "attestation d’inscription Parcoursup",
     "note-tenant": "Le document doit mentionner votre nom, le nom de l’établissement et l’année scolaire en cours ou à venir.",
     "note-other": "Le document doit mentionner son nom, le nom de l’établissement et l’année scolaire en cours ou à venir.",
+    "complete-optional": "Compléter avec un autre justificatif (facultatif)",
   }
 }
 </i18n>
