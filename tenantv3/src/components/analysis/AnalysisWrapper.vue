@@ -185,6 +185,7 @@ const explainTextarea = useTemplateRef<HTMLTextAreaElement>('explainTextarea')
 const explanationSubmitted = ref(false)
 let pendingSave: Promise<boolean> | null = null
 const staleReportCreatedAt = ref<string | undefined>(undefined)
+let filesBeforeUpload: string | undefined
 
 const analysisErrorCount = computed(() => analysisFailedRules.value?.length ?? 0)
 
@@ -227,6 +228,10 @@ function focusBanners() {
   }
 }
 
+function filesSignature(doc?: DfDocument | null): string {
+  return `${doc?.id}:${(doc?.files ?? []).map((file) => file.id).join(',')}`
+}
+
 function hasPendingAnalysis(doc?: DfDocument | null): boolean {
   const isToProcess = !doc?.documentStatus || doc?.documentStatus === 'TO_PROCESS'
   const isFinished = !!doc?.documentAnalysisReport?.analysisStatus
@@ -239,8 +244,13 @@ watch(
     if (uploading) {
       staleReportCreatedAt.value =
         document.value?.documentAnalysisReport?.createdAt ?? staleReportCreatedAt.value
+      filesBeforeUpload = filesSignature(document.value)
       stopPolling()
       startUpload()
+    } else if (oldUploading && filesSignature(document.value) === filesBeforeUpload) {
+      // The upload failed or added no file: no new analysis will come, the previous result stands.
+      staleReportCreatedAt.value = undefined
+      void syncAnalysisState(document.value)
     } else if (oldUploading) {
       if (document.value?.id) {
         store.updateDocumentAnalysisReport(document.value.id, undefined)
@@ -251,6 +261,9 @@ watch(
       if (isPending) {
         startAnalysis()
         startPolling()
+        // Ask right away: when no analysis is scheduled for this document, the user must not wait
+        // for the first polling interval in front of "Automatic analysis in progress".
+        void updateAnalysisStatus()
       } else {
         staleReportCreatedAt.value = undefined
         reset()
@@ -456,7 +469,11 @@ async function handleAnalysisResponse(
 ): Promise<AnalysisStatus | 'FAILED'> {
   if (data.status === AnalysisStatus.COMPLETED) {
     if (isPrematureCompletedStatus(data)) {
-      startAnalysis()
+      // After the polling timeout the user is allowed to continue. Going back to "analysing"
+      // here would disable the button again, forever if the new result never comes.
+      if (!isOvertime.value) {
+        startAnalysis()
+      }
       return AnalysisStatus.IN_PROGRESS
     }
     return handleCompletedAnalysis(docId, data.analysisReport)
