@@ -105,6 +105,13 @@ export const STEP_LABEL: { [P in DocumentCategoryStep]?: string } = {
   RENT_OTHER: 'documents.financial-steps.rent-other'
 }
 
+// MESR student status stored on the tenant's PROFESSIONAL / STUDENT document ("dossier à la source")
+export type DasStudentStatusSummary = {
+  // ISO date time
+  retrievedAt: string
+  admissionCount: number
+}
+
 export class DfDocument {
   id?: number
   path?: string
@@ -120,4 +127,5 @@ export class DfDocument {
   documentDeniedReasons?: DocumentDeniedReasons
   authenticityStatus?: string
   documentAnalysisReport?: DocumentAnalysisReport
+  dasStudentStatus?: DasStudentStatusSummary
 }

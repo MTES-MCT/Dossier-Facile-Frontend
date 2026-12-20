@@ -10,7 +10,17 @@
         :source="pdfPreviewContent"
         :width="96"
       ></vue-pdf-embed>
-      <div v-else>{{ t('showdoc.loading') }}</div>
+      <p v-else-if="isPreviewUnavailable" class="fr-text--xs fr-mb-0">{{ t('showdoc.error') }}</p>
+      <div v-else class="preview-loading">
+        <VIcon
+          name="ri:loader-4-line"
+          :scale="1.5"
+          color="var(--blue-france-sun-113-625)"
+          class="preview-loading-spinner"
+          aria-hidden="true"
+        />
+        <span class="fr-sr-only">{{ t('showdoc.loading') }}</span>
+      </div>
     </div>
   </div>
 </template>
@@ -18,9 +28,10 @@
 <script setup lang="ts">
 import { DfFile } from 'df-shared-next/src/models/DfFile'
 import AuthImage from 'df-shared-next/src/components/AuthImage.vue'
+import { VIcon } from '@gouvminint/vue-dsfr'
 import { ImageService } from '../../../services/ImageService'
 import axios from 'axios'
-import { defineAsyncComponent, ref } from 'vue'
+import { defineAsyncComponent, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 const VuePdfEmbed = defineAsyncComponent(() => import('@/components/vue-pdf'))
 
@@ -29,6 +40,7 @@ const { t } = useI18n()
 const props = defineProps<{ file: DfFile }>()
 
 const isPreviewPdfLoaded = ref(false)
+const isPreviewUnavailable = ref(false)
 const pdfPreviewContent = ref('empty')
 
 function isImage() {
@@ -55,16 +67,23 @@ function getPreviewImage() {
 }
 
 async function getData() {
-  if (props.file?.path) {
+  if (!props.file?.path) return
+  try {
     const response = await axios.get<Blob>(props.file.path, { responseType: 'blob' })
     const blob = new Blob([response.data], { type: 'application/pdf' })
     pdfPreviewContent.value = window.URL.createObjectURL(blob)
     isPreviewPdfLoaded.value = true
+  } catch {
+    // The spinner would otherwise turn forever
+    isPreviewUnavailable.value = true
   }
 }
-if (!isImage()) {
-  await getData()
-}
+// Loaded once mounted rather than with a top-level await: an async setup renders nothing without a <Suspense>
+onMounted(() => {
+  if (!isImage()) {
+    void getData()
+  }
+})
 </script>
 
 <style scoped>
@@ -73,5 +92,31 @@ if (!isImage()) {
   height: 100%;
   object-fit: cover;
   object-position: left top;
+}
+
+.preview-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 6rem;
+}
+
+.preview-loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-loading-spinner {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
