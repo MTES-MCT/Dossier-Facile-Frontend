@@ -59,6 +59,15 @@ describe("basic owner scenario", () => {
     cy.wait("@deleteProperty").its("response.statusCode").should("eq", 200);
   });
 
+  it("logs in with the FranceConnect button of the landing page", () => {
+    cy.visit(Cypress.expose("ownerUrl"));
+    cy.rejectCookies();
+    cy.get("button.fr-connect").filter(":visible").first().click();
+    cy.submitFCForm(user.username, user.password);
+
+    cy.contains("Se déconnecter").should("be.visible");
+  });
+
   it("should error on invalid password token", () => {
     cy.visit(Cypress.expose("ownerUrl") + "/modifier-mot-de-passe/bad_token");
     cy.rejectCookies();

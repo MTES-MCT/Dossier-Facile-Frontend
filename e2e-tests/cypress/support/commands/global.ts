@@ -5,7 +5,10 @@ import { UserType } from "../users";
 
 Cypress.Commands.add("loginWithFC", (username: string, password: string) => {
   cy.get("#social-oidc").click();
+  cy.submitFCForm(username, password);
+});
 
+Cypress.Commands.add("submitFCForm", (username: string, password: string) => {
   cy.get("body").then(($body) => {
     const mainProviders = '[data-testid="main-providers"]';
     if ($body.find(mainProviders).length) {
