@@ -69,6 +69,8 @@ function defaultState(): State {
 }
 
 export type StoreAction =
+  | 'saveTenantIdentification'
+  | 'saveGuarantorIdentification'
   | 'saveTenantResidency'
   | 'saveGuarantorResidency'
   | 'saveTenantTax'
@@ -705,24 +707,31 @@ export const useTenantStore = defineStore('tenant', {
       return response.data
     },
     updateDocumentAnalysisReport(documentId: number, report?: DocumentAnalysisReport) {
-      const doc =
-        this.user.documents?.find((d: DfDocument) => d.id === documentId) ??
-        this.selectedGuarantor?.documents?.find((d: DfDocument) => d.id === documentId)
+      const doc = findLoadedDocument(this, documentId)
       if (doc) {
         doc.documentAnalysisReport = report
       }
     },
     async saveDocumentComment(params: { documentId: number; tenantId: number; comment: string }) {
       await RegisterService.commentAnalysis(params)
-      const doc =
-        this.user.documents?.find((d: DfDocument) => d.id === params.documentId) ??
-        this.selectedGuarantor?.documents?.find((d: DfDocument) => d.id === params.documentId)
+      const doc = findLoadedDocument(this, params.documentId)
       if (doc?.documentAnalysisReport) {
         doc.documentAnalysisReport.comment = params.comment
       }
     }
   }
 })
+
+// The documents of a spouse are only in the apartment sharing, not in the user's own documents
+function findLoadedDocument(state: State, documentId: number): DfDocument | undefined {
+  return [
+    state.user,
+    state.selectedGuarantor,
+    ...(state.user.apartmentSharing?.tenants ?? []).filter((t) => t.id !== state.user.id)
+  ]
+    .flatMap((owner) => owner?.documents ?? [])
+    .find((d) => d.id === documentId)
+}
 
 // TODO: remove after proper fix on backend
 function hasMatchingDoc(

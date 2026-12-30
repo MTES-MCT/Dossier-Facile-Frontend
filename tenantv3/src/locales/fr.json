@@ -198,7 +198,9 @@
         "tax-wrong-year": "Document trop ancien",
         "generic-classification": "Mauvais document détecté",
         "professional-issue-date": "Document trop ancien",
-        "professional-name-match": "Le nom ne correspond pas"
+        "professional-name-match": "Le nom ne correspond pas",
+        "identity-name-match": "Le nom ne correspond pas",
+        "identity-expiration": "Document expiré"
       }
     }
   },

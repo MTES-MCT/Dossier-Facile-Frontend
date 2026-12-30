@@ -56,7 +56,7 @@
       <TaxAnalysisGuidance
         :failed-rules="failedRules"
         :parents-to="{ name: parentsRouteName }"
-        :identity-to="identityRoute"
+        :identity-to="nameFormRoute"
         :is-self="isSelf"
       />
     </template>
@@ -85,13 +85,13 @@ import { useParentRoute } from '@/components/common/lib/useParentRoute'
 import AnalysisFooter from '@/components/footer/AnalysisFooter.vue'
 import BackLinkRow from '@/components/tax/lib/TaxBackLinkRow.vue'
 import { useTaxState } from '@/components/tax/lib/taxState'
-import { useTenantStore } from '@/stores/tenant-store'
+import { useDocumentOwner } from '@/composables/useDocumentOwner'
 import { AnalyticsService } from '@/services/AnalyticsService'
 import { DsfrAlert, DsfrButton } from '@gouvminint/vue-dsfr'
 import DsfrModalPatch from 'df-shared-next/src/components/patches/DsfrModalPatch.vue'
 import { computed, ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
+import { useRouter } from 'vue-router'
 import AnalysisWrapper from '../analysis/AnalysisWrapper.vue'
 import { useDocumentFormKey } from '../documents/documentFormState'
 import UploadFileTaxWithAnalysis, {
@@ -103,16 +103,10 @@ import { getTaxYearPeriod } from './lib/taxYear'
 
 const { t } = useI18n()
 const router = useRouter()
-const route = useRoute()
 const parent = useParentRoute()
 const grandParent = useParentRoute(2)
 const { textKey, document } = useDocumentFormKey()
-const store = useTenantStore()
-const isSelf = computed(
-  () =>
-    textKey === 'tenant' &&
-    (store.user.tenantType !== 'CREATE' || store.user.ownerType !== 'THIRD_PARTY')
-)
+const { isSelf, nameFormRoute } = useDocumentOwner(textKey)
 const parentsRouteName = {
   tenant: 'TenantTaxSansAvisParents',
   couple: 'CoupleTaxSansAvisParents',
@@ -142,20 +136,6 @@ const taxStrategy = computed(() => {
     pageCount,
     isSelf: isSelf.value
   })
-})
-const identityRoute = computed<RouteLocationRaw | undefined>(() => {
-  if (isSelf.value && store.isFranceConnected) return undefined
-  const { tenantId, guarantorId, step } = route.params
-  switch (textKey) {
-    case 'couple':
-      return { name: 'CoupleName', params: { tenantId, step } }
-    case 'guarantor':
-      return { name: 'GuarantorName', params: { guarantorId } }
-    case 'couple-guarantor':
-      return { name: 'TenantGuarantorName', params: { tenantId, guarantorId, step } }
-    default:
-      return { name: 'TenantName' }
-  }
 })
 
 const taxNoticeInstructionText = computed(() => {

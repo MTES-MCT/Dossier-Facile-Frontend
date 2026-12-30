@@ -408,6 +408,109 @@ defineExpose({
       "or": " or ",
       "expected-name": " in the name of {name}",
       "expected": "Add <strong>{document}{name}</strong>, available to download from <a href=\"https://www.impots.gouv.fr\" target=\"_blank\" rel=\"noopener noreferrer\">impots.gouv.fr<span class=\"fr-sr-only\"> (new window)</span></a>."
+    },
+    "identity-errors": {
+      "multiple-title": "Errors detected on the document",
+      "unknown-title": "The document could not be validated",
+      "unknown-bullet": "The automatic check of the document was unsuccessful",
+      "identity-card": {
+        "classification-title": "This document is not recognized as an identity card",
+        "classification-bullet": "Document <strong>not recognized</strong> as an identity card",
+        "expiration-title": "This identity card has expired",
+        "expiration-bullet": "Identity card valid until <strong>{date}</strong>",
+        "names-default": "The name on the identity card does not match the application",
+        "names-title": {
+          "tenant": "The name {name} on the identity card does not match yours",
+          "couple": "The name {name} on the identity card does not match your spouse's",
+          "guarantor": "The name {name} on the identity card does not match your guarantor's",
+          "couple-guarantor": "The name {name} on the identity card does not match their guarantor's",
+          "third-party": "The name {name} on the identity card does not match the person concerned"
+        },
+        "names-bullet": {
+          "tenant": "Identity card in the name of <strong>{name}</strong>. Your application is in the name of <strong>{expectedName}</strong>.",
+          "couple": "Identity card in the name of <strong>{name}</strong>. Your spouse's application is in the name of <strong>{expectedName}</strong>.",
+          "guarantor": "Identity card in the name of <strong>{name}</strong>. Your guarantor's application is in the name of <strong>{expectedName}</strong>.",
+          "couple-guarantor": "Identity card in the name of <strong>{name}</strong>. Their guarantor's application is in the name of <strong>{expectedName}</strong>.",
+          "third-party": "Identity card in the name of <strong>{name}</strong>. The application is in the name of <strong>{expectedName}</strong>."
+        },
+        "expected-classification": {
+          "tenant": "Add your <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "couple": "Add your spouse's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "guarantor": "Add your guarantor's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "third-party": "Add a <strong>valid identity card</strong>, <strong>front and back</strong>"
+        },
+        "expected-expiration": {
+          "tenant": "Add your <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "couple": "Add your spouse's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "guarantor": "Add your guarantor's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>valid identity card</strong>, <strong>front and back</strong>",
+          "third-party": "Add a <strong>valid identity card</strong>, <strong>front and back</strong>"
+        },
+        "expected-names": {
+          "tenant": "Add your <strong>identity card</strong> in the name of <strong>{name}</strong>",
+          "couple": "Add your spouse's <strong>identity card</strong> in the name of <strong>{name}</strong>",
+          "guarantor": "Add your guarantor's <strong>identity card</strong> in the name of <strong>{name}</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>identity card</strong> in the name of <strong>{name}</strong>",
+          "third-party": "Add the <strong>identity card</strong> in the name of <strong>{name}</strong>"
+        },
+        "expected-multiple": {
+          "tenant": "Add your <strong>valid identity card</strong> in the name of <strong>{name}</strong>, <strong>front and back</strong>",
+          "couple": "Add your spouse's <strong>valid identity card</strong> in the name of <strong>{name}</strong>, <strong>front and back</strong>",
+          "guarantor": "Add your guarantor's <strong>valid identity card</strong> in the name of <strong>{name}</strong>, <strong>front and back</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>valid identity card</strong> in the name of <strong>{name}</strong>, <strong>front and back</strong>",
+          "third-party": "Add the <strong>valid identity card</strong> in the name of <strong>{name}</strong>, <strong>front and back</strong>"
+        }
+      },
+      "passport": {
+        "classification-title": "This document is not recognized as a passport",
+        "classification-bullet": "Document <strong>not recognized</strong> as a passport",
+        "expiration-title": "This passport has expired",
+        "expiration-bullet": "Passport valid until <strong>{date}</strong>",
+        "names-default": "The name on the passport does not match the application",
+        "names-title": {
+          "tenant": "The name {name} on the passport does not match yours",
+          "couple": "The name {name} on the passport does not match your spouse's",
+          "guarantor": "The name {name} on the passport does not match your guarantor's",
+          "couple-guarantor": "The name {name} on the passport does not match their guarantor's",
+          "third-party": "The name {name} on the passport does not match the person concerned"
+        },
+        "names-bullet": {
+          "tenant": "Passport in the name of <strong>{name}</strong>. Your application is in the name of <strong>{expectedName}</strong>.",
+          "couple": "Passport in the name of <strong>{name}</strong>. Your spouse's application is in the name of <strong>{expectedName}</strong>.",
+          "guarantor": "Passport in the name of <strong>{name}</strong>. Your guarantor's application is in the name of <strong>{expectedName}</strong>.",
+          "couple-guarantor": "Passport in the name of <strong>{name}</strong>. Their guarantor's application is in the name of <strong>{expectedName}</strong>.",
+          "third-party": "Passport in the name of <strong>{name}</strong>. The application is in the name of <strong>{expectedName}</strong>."
+        },
+        "expected-classification": {
+          "tenant": "Add your <strong>valid passport</strong>, the double page with your photo and signature",
+          "couple": "Add your spouse's <strong>valid passport</strong>, the double page with their photo and signature",
+          "guarantor": "Add your guarantor's <strong>valid passport</strong>, the double page with their photo and signature",
+          "couple-guarantor": "Add their guarantor's <strong>valid passport</strong>, the double page with their photo and signature",
+          "third-party": "Add a <strong>valid passport</strong>, the double page with the photo and signature"
+        },
+        "expected-expiration": {
+          "tenant": "Add your <strong>valid passport</strong>",
+          "couple": "Add your spouse's <strong>valid passport</strong>",
+          "guarantor": "Add your guarantor's <strong>valid passport</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>valid passport</strong>",
+          "third-party": "Add a <strong>valid passport</strong>"
+        },
+        "expected-names": {
+          "tenant": "Add your <strong>passport</strong> in the name of <strong>{name}</strong>",
+          "couple": "Add your spouse's <strong>passport</strong> in the name of <strong>{name}</strong>",
+          "guarantor": "Add your guarantor's <strong>passport</strong> in the name of <strong>{name}</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>passport</strong> in the name of <strong>{name}</strong>",
+          "third-party": "Add the <strong>passport</strong> in the name of <strong>{name}</strong>"
+        },
+        "expected-multiple": {
+          "tenant": "Add your <strong>valid passport</strong> in the name of <strong>{name}</strong>",
+          "couple": "Add your spouse's <strong>valid passport</strong> in the name of <strong>{name}</strong>",
+          "guarantor": "Add your guarantor's <strong>valid passport</strong> in the name of <strong>{name}</strong>",
+          "couple-guarantor": "Add their guarantor's <strong>valid passport</strong> in the name of <strong>{name}</strong>",
+          "third-party": "Add the <strong>valid passport</strong> in the name of <strong>{name}</strong>"
+        }
+      }
     }
   },
   "fr": {
@@ -479,6 +582,109 @@ defineExpose({
       "or": " ou ",
       "expected-name": " au nom de {name}",
       "expected": "Ajoutez <strong>{document}{name}</strong>, à télécharger sur <a href=\"https://www.impots.gouv.fr\" target=\"_blank\" rel=\"noopener noreferrer\">impots.gouv.fr<span class=\"fr-sr-only\"> (nouvelle fenêtre)</span></a>."
+    },
+    "identity-errors": {
+      "multiple-title": "Des erreurs sont détectées sur le document",
+      "unknown-title": "Le document n'a pas pu être validé",
+      "unknown-bullet": "La vérification automatique du document n'a pas abouti",
+      "identity-card": {
+        "classification-title": "Ce document n'est pas reconnu comme une carte d'identité",
+        "classification-bullet": "Document <strong>non reconnu</strong> comme une carte d'identité",
+        "expiration-title": "Cette carte d'identité est expirée",
+        "expiration-bullet": "Carte valable jusqu'au <strong>{date}</strong>",
+        "names-default": "Le nom sur la carte d'identité ne correspond pas à celui du dossier",
+        "names-title": {
+          "tenant": "Le nom {name} sur la carte d'identité ne correspond pas au vôtre",
+          "couple": "Le nom {name} sur la carte d'identité ne correspond pas à celui de votre conjoint",
+          "guarantor": "Le nom {name} sur la carte d'identité ne correspond pas à celui de votre garant",
+          "couple-guarantor": "Le nom {name} sur la carte d'identité ne correspond pas à celui de son garant",
+          "third-party": "Le nom {name} sur la carte d'identité ne correspond pas à celui de la personne concernée"
+        },
+        "names-bullet": {
+          "tenant": "Carte d'identité au nom de <strong>{name}</strong>. Votre dossier est au nom de <strong>{expectedName}</strong>.",
+          "couple": "Carte d'identité au nom de <strong>{name}</strong>. Le dossier de votre conjoint est au nom de <strong>{expectedName}</strong>.",
+          "guarantor": "Carte d'identité au nom de <strong>{name}</strong>. Le dossier de votre garant est au nom de <strong>{expectedName}</strong>.",
+          "couple-guarantor": "Carte d'identité au nom de <strong>{name}</strong>. Le dossier de son garant est au nom de <strong>{expectedName}</strong>.",
+          "third-party": "Carte d'identité au nom de <strong>{name}</strong>. Le dossier est au nom de <strong>{expectedName}</strong>."
+        },
+        "expected-classification": {
+          "tenant": "Ajoutez votre <strong>carte d'identité en cours de validité</strong>, <strong>recto et verso</strong>",
+          "couple": "Ajoutez la <strong>carte d'identité</strong> de votre conjoint, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "guarantor": "Ajoutez la <strong>carte d'identité</strong> de votre garant, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "couple-guarantor": "Ajoutez la <strong>carte d'identité</strong> de son garant, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "third-party": "Ajoutez une <strong>carte d'identité en cours de validité</strong>, <strong>recto et verso</strong>"
+        },
+        "expected-expiration": {
+          "tenant": "Ajoutez votre <strong>carte d'identité en cours de validité</strong>, <strong>recto et verso</strong>",
+          "couple": "Ajoutez la <strong>carte d'identité</strong> de votre conjoint, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "guarantor": "Ajoutez la <strong>carte d'identité</strong> de votre garant, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "couple-guarantor": "Ajoutez la <strong>carte d'identité</strong> de son garant, <strong>en cours de validité</strong>, <strong>recto et verso</strong>",
+          "third-party": "Ajoutez une <strong>carte d'identité en cours de validité</strong>, <strong>recto et verso</strong>"
+        },
+        "expected-names": {
+          "tenant": "Ajoutez votre <strong>carte d'identité</strong> au nom de <strong>{name}</strong>",
+          "couple": "Ajoutez la <strong>carte d'identité</strong> de votre conjoint, au nom de <strong>{name}</strong>",
+          "guarantor": "Ajoutez la <strong>carte d'identité</strong> de votre garant, au nom de <strong>{name}</strong>",
+          "couple-guarantor": "Ajoutez la <strong>carte d'identité</strong> de son garant, au nom de <strong>{name}</strong>",
+          "third-party": "Ajoutez la <strong>carte d'identité</strong> au nom de <strong>{name}</strong>"
+        },
+        "expected-multiple": {
+          "tenant": "Ajoutez votre <strong>carte d'identité en cours de validité</strong> au nom de <strong>{name}</strong>, <strong>recto et verso</strong>",
+          "couple": "Ajoutez la <strong>carte d'identité</strong> de votre conjoint, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>, <strong>recto et verso</strong>",
+          "guarantor": "Ajoutez la <strong>carte d'identité</strong> de votre garant, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>, <strong>recto et verso</strong>",
+          "couple-guarantor": "Ajoutez la <strong>carte d'identité</strong> de son garant, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>, <strong>recto et verso</strong>",
+          "third-party": "Ajoutez la <strong>carte d'identité en cours de validité</strong> au nom de <strong>{name}</strong>, <strong>recto et verso</strong>"
+        }
+      },
+      "passport": {
+        "classification-title": "Ce document n'est pas reconnu comme un passeport",
+        "classification-bullet": "Document <strong>non reconnu</strong> comme un passeport",
+        "expiration-title": "Ce passeport est expiré",
+        "expiration-bullet": "Passeport valable jusqu'au <strong>{date}</strong>",
+        "names-default": "Le nom sur le passeport ne correspond pas à celui du dossier",
+        "names-title": {
+          "tenant": "Le nom {name} sur le passeport ne correspond pas au vôtre",
+          "couple": "Le nom {name} sur le passeport ne correspond pas à celui de votre conjoint",
+          "guarantor": "Le nom {name} sur le passeport ne correspond pas à celui de votre garant",
+          "couple-guarantor": "Le nom {name} sur le passeport ne correspond pas à celui de son garant",
+          "third-party": "Le nom {name} sur le passeport ne correspond pas à celui de la personne concernée"
+        },
+        "names-bullet": {
+          "tenant": "Passeport au nom de <strong>{name}</strong>. Votre dossier est au nom de <strong>{expectedName}</strong>.",
+          "couple": "Passeport au nom de <strong>{name}</strong>. Le dossier de votre conjoint est au nom de <strong>{expectedName}</strong>.",
+          "guarantor": "Passeport au nom de <strong>{name}</strong>. Le dossier de votre garant est au nom de <strong>{expectedName}</strong>.",
+          "couple-guarantor": "Passeport au nom de <strong>{name}</strong>. Le dossier de son garant est au nom de <strong>{expectedName}</strong>.",
+          "third-party": "Passeport au nom de <strong>{name}</strong>. Le dossier est au nom de <strong>{expectedName}</strong>."
+        },
+        "expected-classification": {
+          "tenant": "Ajoutez votre <strong>passeport en cours de validité</strong>, la double page avec votre photo et votre signature",
+          "couple": "Ajoutez le <strong>passeport</strong> de votre conjoint, <strong>en cours de validité</strong>, la double page avec sa photo et sa signature",
+          "guarantor": "Ajoutez le <strong>passeport</strong> de votre garant, <strong>en cours de validité</strong>, la double page avec sa photo et sa signature",
+          "couple-guarantor": "Ajoutez le <strong>passeport</strong> de son garant, <strong>en cours de validité</strong>, la double page avec sa photo et sa signature",
+          "third-party": "Ajoutez un <strong>passeport en cours de validité</strong>, la double page avec la photo et la signature"
+        },
+        "expected-expiration": {
+          "tenant": "Ajoutez votre <strong>passeport en cours de validité</strong>",
+          "couple": "Ajoutez le <strong>passeport</strong> de votre conjoint, <strong>en cours de validité</strong>",
+          "guarantor": "Ajoutez le <strong>passeport</strong> de votre garant, <strong>en cours de validité</strong>",
+          "couple-guarantor": "Ajoutez le <strong>passeport</strong> de son garant, <strong>en cours de validité</strong>",
+          "third-party": "Ajoutez un <strong>passeport en cours de validité</strong>"
+        },
+        "expected-names": {
+          "tenant": "Ajoutez votre <strong>passeport</strong> au nom de <strong>{name}</strong>",
+          "couple": "Ajoutez le <strong>passeport</strong> de votre conjoint, au nom de <strong>{name}</strong>",
+          "guarantor": "Ajoutez le <strong>passeport</strong> de votre garant, au nom de <strong>{name}</strong>",
+          "couple-guarantor": "Ajoutez le <strong>passeport</strong> de son garant, au nom de <strong>{name}</strong>",
+          "third-party": "Ajoutez le <strong>passeport</strong> au nom de <strong>{name}</strong>"
+        },
+        "expected-multiple": {
+          "tenant": "Ajoutez votre <strong>passeport en cours de validité</strong> au nom de <strong>{name}</strong>",
+          "couple": "Ajoutez le <strong>passeport</strong> de votre conjoint, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>",
+          "guarantor": "Ajoutez le <strong>passeport</strong> de votre garant, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>",
+          "couple-guarantor": "Ajoutez le <strong>passeport</strong> de son garant, <strong>en cours de validité</strong>, au nom de <strong>{name}</strong>",
+          "third-party": "Ajoutez le <strong>passeport en cours de validité</strong> au nom de <strong>{name}</strong>"
+        }
+      }
     }
   }
 }

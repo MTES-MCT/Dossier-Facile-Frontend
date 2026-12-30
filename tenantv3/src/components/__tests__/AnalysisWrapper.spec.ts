@@ -148,6 +148,12 @@ function mockAnalysisResponse(status: string, failedRules?: unknown[]) {
   } as never)
 }
 
+// A successful upload adds its file to the document before the upload state ends.
+function addUploadedFile(id: number) {
+  const doc = mockStoreDocument.value!
+  doc.files = [...(doc.files ?? []), { id, name: `file${id}.pdf`, size: 1000 }]
+}
+
 function mockAnalysisStatusOnce(data: {
   documentId: number
   status: AnalysisStatus | string
@@ -868,6 +874,99 @@ describe('analysisWrapper', () => {
     expect(wrapper.vm.nextDisabled).toBe(true)
   })
 
+  it('lets the user continue right after the upload when no analysis is scheduled', async () => {
+    mockAnalysisResponse(AnalysisStatus.NO_ANALYSIS_SCHEDULED)
+    const wrapper = mountComponent({ isUploading: true })
+    await flushPromises()
+    vi.mocked(AnalysisService.getDocumentAnalysisStatus).mockClear()
+
+    await wrapper.setProps({ isUploading: false })
+    await flushPromises()
+
+    expect(AnalysisService.getDocumentAnalysisStatus).toHaveBeenCalledTimes(1)
+    expect(wrapper.vm.currentState).toBe('IDLE')
+    expect(wrapper.vm.nextDisabled).toBe(false)
+
+    // The polling has stopped
+    await vi.advanceTimersByTimeAsync(6000)
+    expect(AnalysisService.getDocumentAnalysisStatus).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['in error', [{ rule: 'R_PASSPORT_EXPIRATION', message: '', level: 'CRITICAL', ruleData: null }]],
+    ['valid', []]
+  ])('keeps the previous result %s when a new upload fails', async (_result, failedRules) => {
+    mockStoreDocument.value = {
+      id: 42,
+      files: [{ id: 1, name: 'file1.pdf', size: 1000 }],
+      documentStatus: 'TO_PROCESS',
+      documentAnalysisReport: {
+        id: 10,
+        analysisStatus: failedRules.length ? 'DENIED' : 'CHECKED',
+        failedRules,
+        passedRules: [{ rule: 'R_DOCUMENT_IA_CLASSIFICATION', message: '', level: 'CRITICAL' }],
+        inconclusiveRules: [],
+        createdAt: '2026-09-15T10:00:00.000Z'
+      }
+    } as unknown as DfDocument
+    const wrapper = mountComponent()
+    await flushPromises()
+    vi.mocked(AnalysisService.getDocumentAnalysisStatus).mockClear()
+
+    // The upload starts, then fails: the document gets no new file
+    await wrapper.setProps({ isUploading: true })
+    await wrapper.setProps({ isUploading: false })
+    await flushPromises()
+
+    expect(wrapper.vm.currentState).toBe(failedRules.length ? 'FAILED' : 'SUCCESS')
+    expect(wrapper.vm.analysisFailedRules).toEqual(failedRules)
+    expect(wrapper.vm.nextDisabled).toBe(false)
+    expect(mockUpdateDocumentAnalysisReport).not.toHaveBeenCalled()
+
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(wrapper.vm.nextDisabled).toBe(false)
+    expect(AnalysisService.getDocumentAnalysisStatus).not.toHaveBeenCalled()
+  })
+
+  it('lets the user continue after the timeout when no new result ever comes', async () => {
+    const oldReport = {
+      id: 10,
+      analysisStatus: 'DENIED' as const,
+      failedRules: [{ rule: 'R_PASSPORT_EXPIRATION', message: '', level: 'CRITICAL', ruleData: null }],
+      passedRules: [],
+      inconclusiveRules: [],
+      createdAt: '2026-09-15T10:00:00.000Z'
+    }
+    mockStoreDocument.value = {
+      id: 42,
+      files: [{ id: 1, name: 'file1.pdf', size: 1000 }],
+      documentStatus: 'TO_PROCESS',
+      documentAnalysisReport: oldReport
+    } as unknown as DfDocument
+    // The new file is not analysed (analysis switched off meanwhile): the back end keeps
+    // answering with the report of the first file.
+    vi.mocked(AnalysisService.getDocumentAnalysisStatus).mockResolvedValue({
+      data: { documentId: 42, status: AnalysisStatus.COMPLETED, analysisReport: oldReport }
+    } as never)
+    const wrapper = mountComponent()
+    await flushPromises()
+
+    await wrapper.setProps({ isUploading: true })
+    addUploadedFile(2)
+    await wrapper.setProps({ isUploading: false })
+    await flushPromises()
+    expect(wrapper.vm.currentState).toBe('ANALYZING')
+    expect(wrapper.vm.nextDisabled).toBe(true)
+
+    await vi.advanceTimersByTimeAsync(10000)
+    expect(wrapper.vm.currentState).toBe('OVERTIME')
+    expect(wrapper.vm.nextDisabled).toBe(false)
+
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(wrapper.vm.currentState).toBe('OVERTIME')
+    expect(wrapper.vm.nextDisabled).toBe(false)
+  })
+
   it('resets old analysis report, keeps analysisInProgress true and starts polling when uploading a new file to an already analyzed document', async () => {
     const rules = [
       { rule: 'R_SALARY_OLD', message: 'Old error', level: 'CRITICAL', ruleData: null }
@@ -884,6 +983,7 @@ describe('analysisWrapper', () => {
     await flushPromises()
     expect(wrapper.vm.analysisInProgress).toBe(true)
 
+    addUploadedFile(2)
     await wrapper.setProps({ isUploading: false })
     expect(wrapper.vm.analysisInProgress).toBe(true)
     expect(wrapper.vm.nextDisabled).toBe(true)
@@ -922,9 +1022,11 @@ describe('analysisWrapper', () => {
       }
     } as unknown as DfDocument
 
+    mockAnalysisResponse(AnalysisStatus.IN_PROGRESS)
     const wrapper = mountComponent({ isUploading: true })
     await flushPromises()
 
+    addUploadedFile(3)
     await wrapper.setProps({ isUploading: false })
     expect(wrapper.vm.analysisInProgress).toBe(true)
     expect(wrapper.vm.nextDisabled).toBe(true)
@@ -989,8 +1091,8 @@ describe('analysisWrapper', () => {
     expect(wrapper.vm.nextDisabled).toBe(false)
     expect(wrapper.vm.nextLabel).toBeUndefined()
 
+    mockAnalysisResponse(AnalysisStatus.IN_PROGRESS)
     // 1. Début upload du 1er fichier
-    mockStoreDocument.value.files = [{ id: 1, name: 'file1.pdf', size: 1000 }]
     await wrapper.setProps({ isUploading: true })
     await flushPromises()
 
@@ -1000,6 +1102,7 @@ describe('analysisWrapper', () => {
     expect(wrapper.vm.nextLabel).toBe('uploading')
 
     // 2. Fin upload du 1er fichier -> transition ANALYZING
+    addUploadedFile(1)
     await wrapper.setProps({ isUploading: false })
     await flushPromises()
 
@@ -1035,10 +1138,6 @@ describe('analysisWrapper', () => {
     mockStoreDocument.value.documentAnalysisReport = report1
 
     // 4. Début upload du 2e fichier -> repasse en UPLOADING
-    mockStoreDocument.value.files = [
-      { id: 1, name: 'file1.pdf', size: 1000 },
-      { id: 2, name: 'file2.pdf', size: 2000 }
-    ]
     await wrapper.setProps({ isUploading: true })
     await flushPromises()
 
@@ -1048,6 +1147,7 @@ describe('analysisWrapper', () => {
     expect(wrapper.vm.nextLabel).toBe('uploading')
 
     // 5. Fin upload du 2e fichier -> transition ANALYZING
+    addUploadedFile(2)
     await wrapper.setProps({ isUploading: false })
     await flushPromises()
 
@@ -1105,6 +1205,7 @@ describe('analysisWrapper', () => {
       documentAnalysisReport: undefined
     } as unknown as DfDocument
 
+    mockAnalysisResponse(AnalysisStatus.IN_PROGRESS)
     const wrapper = mountComponent({ isUploading: true })
     await flushPromises()
 

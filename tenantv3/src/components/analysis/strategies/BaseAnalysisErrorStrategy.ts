@@ -11,6 +11,20 @@ export interface AnalysisErrorAction {
   customEventName: string
 }
 
+// These values come from documents: preserve them as text inside the translated HTML.
+export function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }
+    return entities[character]
+  })
+}
+
 export abstract class BaseAnalysisErrorStrategy {
   subCategory?: string
 

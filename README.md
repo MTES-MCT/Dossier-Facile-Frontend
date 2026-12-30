@@ -51,12 +51,12 @@ Le package `df-shared-next` est une bibliothèque consommée par les application
 
 ## Lancer les tests
 
-| Commande                | Tests lancés                                               | Prérequis                             |
-| ----------------------- | ---------------------------------------------------------- | ------------------------------------- |
-| `pnpm test:unit`        | Tests unitaires de tous les packages                       | Aucun                                 |
-| `pnpm test:component`   | Tests de composants (bloc d'erreur de l'avis d'imposition) | Chromium (voir ci-dessous)            |
-| `pnpm test:e2e`         | Parcours complets dans les applications                    | Applications et API locales démarrées |
-| `pnpm test:integration` | Analyse réelle des documents par Document IA               | Idem, et Document IA joignable        |
+| Commande                | Tests lancés                                     | Prérequis                             |
+| ----------------------- | ------------------------------------------------ | ------------------------------------- |
+| `pnpm test:unit`        | Tests unitaires de tous les packages             | Aucun                                 |
+| `pnpm test:component`   | Tests de composants (blocs d'erreur Document IA) | Chromium (voir ci-dessous)            |
+| `pnpm test:e2e`         | Parcours complets dans les applications          | Applications et API locales démarrées |
+| `pnpm test:integration` | Analyse réelle des documents par Document IA     | Idem, et Document IA joignable        |
 
 Les trois dernières commandes existent aussi avec le suffixe `:open` (par exemple `pnpm test:e2e:open`) : elles ouvrent une fenêtre où l'on choisit un test et où on le regarde s'exécuter (Vitest pour les tests de composants, Cypress pour les autres).
 

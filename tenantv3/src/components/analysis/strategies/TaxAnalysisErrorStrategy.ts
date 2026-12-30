@@ -1,6 +1,10 @@
 import { getTaxYearPeriod, type TaxYearPeriod } from '@/components/tax/lib/taxYear'
 import type { DocumentRule } from 'df-shared-next/src/models/DocumentRule'
-import { BaseAnalysisErrorStrategy, type TranslationFunction } from './BaseAnalysisErrorStrategy'
+import {
+  BaseAnalysisErrorStrategy,
+  escapeHtml,
+  type TranslationFunction
+} from './BaseAnalysisErrorStrategy'
 
 export function getTaxAnalysisErrorKind(rule: DocumentRule) {
   switch (rule.rule) {
@@ -24,20 +28,6 @@ export function getTaxAnalysisErrorKind(rule: DocumentRule) {
     default:
       return 'unknown'
   }
-}
-
-// These values come from documents: preserve them as text inside the translated HTML.
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => {
-    const entities: Record<string, string> = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }
-    return entities[character]
-  })
 }
 
 export class TaxAnalysisErrorStrategy extends BaseAnalysisErrorStrategy {

@@ -96,6 +96,12 @@ export function useDocumentPreview(
         return t('documents.validation-rules.short.professional-issue-date')
       case 'R_PROFESSIONAL_NAME_MATCH':
         return t('documents.validation-rules.short.professional-name-match')
+      case 'R_FRENCH_IDENTITY_CARD_NAME_MATCH':
+      case 'R_PASSPORT_NAME_MATCH':
+        return t('documents.validation-rules.short.identity-name-match')
+      case 'R_FRENCH_IDENTITY_CARD_EXPIRATION':
+      case 'R_PASSPORT_EXPIRATION':
+        return t('documents.validation-rules.short.identity-expiration')
       default:
         return rule.message
     }

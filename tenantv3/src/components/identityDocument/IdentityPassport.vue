@@ -1,19 +1,27 @@
 <template>
   <BackLinkRow :label="t('passport')" :to="parent" category="passport" />
-  <p class="fr-mb-0">{{ t('add-passport-' + textKey) }}</p>
+  <i18n-t tag="p" class="fr-mb-0" :keypath="`add-${textKey}`" scope="parent">
+    <template #document>
+      <strong>{{ t('document') }}</strong>
+    </template>
+  </i18n-t>
   <ul>
     <li class="bold">{{ t('valid') }}</li>
-    <li class="bold">{{ t('pages-2-3') }}</li>
+    <li class="bold">{{ t('double-page') }}</li>
   </ul>
   <InfoVisa />
-  <UploadFilesIdentity category="FRENCH_PASSPORT" />
+  <IdentityHelpLink
+    href="https://aide.dossierfacile.logement.gouv.fr/fr/article/passeport-16shlnc/"
+  />
+  <UploadFilesIdentityWithAnalysis category="FRENCH_PASSPORT" />
 </template>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useParentRoute } from '@/components/common/lib/useParentRoute'
 import BackLinkRow from './lib/IdentityBackRow.vue'
-import UploadFilesIdentity from './lib/UploadFilesIdentity.vue'
+import IdentityHelpLink from './lib/IdentityHelpLink.vue'
+import UploadFilesIdentityWithAnalysis from './lib/UploadFilesIdentityWithAnalysis.vue'
 import { useIdentificationState } from './lib/identityDocumentState'
 import InfoVisa from './lib/InfoVisa.vue'
 
@@ -22,23 +30,25 @@ const { t } = useI18n()
 const { textKey } = useIdentificationState()
 </script>
 
-<i18n>
+<i18n lang="json">
 {
   "en": {
-    "add-passport-tenant": "Be sure to enclose your French or foreign passport:",
-    "add-passport-guarantor": "Be sure to enclose your guarantor's French or foreign passport:",
-    "add-passport-couple": "Be sure to enclose your spouse's French or foreign passport:",
-    "add-passport-couple-guarantor": "Be sure to enclose their guarantor's French or foreign passport:",
+    "document": "passport",
+    "add-tenant": "Add your French or foreign {document}:",
+    "add-couple": "Add your spouse's French or foreign {document}:",
+    "add-guarantor": "Add your guarantor's French or foreign {document}:",
+    "add-couple-guarantor": "Add their guarantor's French or foreign {document}:",
     "valid": "valid",
-    "pages-2-3": "pages 2 and 3 to show signature",
+    "double-page": "the double page with the photo and signature"
   },
   "fr": {
-    "add-passport-tenant": "Assurez-vous de joindre votre passeport français ou étranger :",
-    "add-passport-guarantor": "Assurez-vous de joindre le passeport français ou étranger de votre garant :",
-    "add-passport-couple": "Assurez-vous de joindre le passeport français ou étranger de votre conjoint :",
-    "add-passport-couple-guarantor": "Assurez-vous de joindre le passeport français ou étranger de son garant :",
+    "document": "passeport",
+    "add-tenant": "Ajoutez votre {document} français ou étranger :",
+    "add-couple": "Ajoutez le {document} français ou étranger de votre conjoint :",
+    "add-guarantor": "Ajoutez le {document} français ou étranger de votre garant :",
+    "add-couple-guarantor": "Ajoutez le {document} français ou étranger de son garant :",
     "valid": "en cours de validité",
-    "pages-2-3": "les pages 2 et 3 pour faire apparaître la signature",
+    "double-page": "la double page avec la photo et la signature"
   }
 }
 </i18n>

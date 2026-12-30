@@ -4,6 +4,7 @@ import { inject, type InjectionKey, type Ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 
 export type FormField =
+  | 'typeDocumentIdentification'
   | 'typeDocumentTax'
   | 'typeDocumentCertificate'
   | 'typeDocumentFinancial'
