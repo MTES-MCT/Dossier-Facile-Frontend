@@ -41,6 +41,8 @@ declare namespace Cypress {
 
     loginWithFC(username: string, password: string): Chainable<void>;
 
+    submitFCForm(username: string, password: string): Chainable<void>;
+
     verifyTenantIdentity(firstname: string, lastname: string): Chainable<void>;
 
     loginWithFCAndDeleteAccount(

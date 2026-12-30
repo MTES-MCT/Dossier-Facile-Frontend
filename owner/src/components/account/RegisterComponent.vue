@@ -171,10 +171,9 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Form, Field, ErrorMessage } from 'vee-validate'
 import PasswordMeter from 'df-shared-next/src/components/PasswordMeter/PasswordMeter.vue'
+import { loginWithFranceConnect } from '../../plugin/keycloak'
 
-const FRANCE_CONNECT_LOGIN_URL = import.meta.env.VITE_SSO_FRANCE_CONNECT_LOGIN_URL
-
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const emit = defineEmits<{ 'on-register': [data: { email: string; password: string }] }>()
 const franceConnect =
@@ -210,9 +209,7 @@ function generatePlaceholder() {
 }
 
 function loginFranceConnect() {
-  if (FRANCE_CONNECT_LOGIN_URL) {
-    window.location.href = FRANCE_CONNECT_LOGIN_URL.toString()
-  }
+  loginWithFranceConnect(locale.value)
 }
 
 onMounted(() => {

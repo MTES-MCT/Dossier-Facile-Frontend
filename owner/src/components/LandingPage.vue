@@ -247,22 +247,19 @@ import { ref } from 'vue'
 import { useToast } from 'vue-toastification'
 import { useI18n } from 'vue-i18n'
 import useOwnerStore from '../store/owner-store'
+import { loginWithFranceConnect } from '../plugin/keycloak'
 import SignupVerticalCard from './auth/SignupVerticalCard.vue'
 import SignupCard from './auth/SignupCard.vue'
 import { RiCheckboxCircleLine, RiEye2Line, RiTimerFlashLine } from '@remixicon/vue'
 import DsfrModalPatch from 'df-shared-next/src/components/patches/DsfrModalPatch.vue'
 
-const FRANCE_CONNECT_LOGIN_URL = import.meta.env.VITE_SSO_FRANCE_CONNECT_LOGIN_URL
-
 const store = useOwnerStore()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const isValidModalVisible = ref(false)
 const toast = useToast()
 
 function loginFranceConnect() {
-  if (FRANCE_CONNECT_LOGIN_URL) {
-    window.location.href = FRANCE_CONNECT_LOGIN_URL.toString()
-  }
+  loginWithFranceConnect(locale.value)
 }
 function onRegister(data: { email: string; password: string }) {
   if (data.email && data.password) {
