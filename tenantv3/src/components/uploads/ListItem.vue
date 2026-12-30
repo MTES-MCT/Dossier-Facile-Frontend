@@ -6,7 +6,7 @@
       <h3 class="fr-card__title text-overflow">
         {{ fileName }}
       </h3>
-      <p class="fr-text--sm">{{ size }}</p>
+      <p class="fr-text--sm">{{ details ?? size }}</p>
       <div class="btn-gtoup fr-mt-1w">
         <DsfrButton
           v-if="file.path || file.preview"
@@ -68,9 +68,12 @@ const props = withDefaults(
     watermarkUrl?: string
     uploadState?: string
     percentage?: number
+    // Replaces the type and size line
+    details?: string
   }>(),
   {
     watermarkUrl: undefined,
+    details: undefined,
     uploadState: 'idle',
     percentage: 0
   }
